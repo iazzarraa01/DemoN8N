@@ -20,6 +20,7 @@ class KeycloakController extends AbstractController
         return $this->clientRegistry
             ->getClient('keycloak')
             ->redirect(['openid', 'profile', 'email'], []);
+            
     }
 
     #[Route('/connect/keycloak/check', name: 'connect_keycloak_check')]
