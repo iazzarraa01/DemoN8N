@@ -1,0 +1,24 @@
+imports:
+    - { resource: packages/*.yaml }
+
+framework:
+    router:
+        utf8: true
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Kernel.php'
+
+    App\Security\KeycloakUserProvider:
+        public: false
+
+    App\Security\KeycloakAuthenticator:
+        arguments:
+            $clientRegistry: '@knpu.oauth2.registry'
+            $router: '@router'

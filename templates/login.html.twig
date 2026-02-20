@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - Symfony Keycloak Demo{% endblock %}
+
+{% block body %}
+    <div class="card">
+        <h1>🔐 Connexion via Keycloak</h1>
+        
+        <div class="info-box">
+            <h2>Authentification centralisée</h2>
+            <p>Vous allez être redirigé vers Keycloak pour vous authentifier.</p>
+            <p>Une fois connecté, vous reviendrez automatiquement sur cette application.</p>
+        </div>
+
+        <div style="margin-top: 30px; text-align: center;">
+            <a href="{{ path('connect_keycloak_start') }}" class="btn" style="font-size: 18px; padding: 15px 40px;">
+                🚀 Se connecter avec Keycloak
+            </a>
+        </div>
+
+        <div style="margin-top: 40px; padding: 20px; background: #fff3cd; border-radius: 6px;">
+            <h3 style="color: #856404; margin-bottom: 10px;">ℹ️ Comptes de test</h3>
+            <p>Après avoir configuré Keycloak, vous pourrez créer des utilisateurs de test.</p>
+            <p style="margin-top: 10px;">
+                <strong>Exemple :</strong><br>
+                Utilisateur : <code>demo@example.com</code><br>
+                Mot de passe : <code>demo123</code>
+            </p>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <a href="{{ path('app_home') }}" style="color: #667eea; text-decoration: none;">← Retour à l'accueil</a>
+        </div>
+    </div>
+{% endblock %}

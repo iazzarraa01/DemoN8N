@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Symfony Keycloak Demo{% endblock %}
+
+{% block body %}
+    <div class="card">
+        <h1>🎉 Bienvenue sur la démo Symfony + Keycloak</h1>
+        
+        {% if is_granted('ROLE_USER') %}
+            <div class="info-box">
+                <h2>✅ Vous êtes connecté(e) !</h2>
+                <p>Utilisateur : <strong>{{ app.user.username }}</strong></p>
+                <p>Email : <strong>{{ app.user.email }}</strong></p>
+                <p>Rôles : <strong>{{ app.user.roles|join(', ') }}</strong></p>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <h2>📍 Pages disponibles</h2>
+                <p><a href="{{ path('app_profile') }}" class="btn">Voir mon profil</a></p>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <p style="margin-top: 10px;"><a href="{{ path('app_admin') }}" class="btn">Accéder à l'admin</a></p>
+                {% else %}
+                    <p style="margin-top: 10px; color: #999;">ℹ️ Accès admin non disponible (nécessite ROLE_ADMIN)</p>
+                {% endif %}
+            </div>
+        {% else %}
+            <div class="info-box">
+                <h2>👤 Vous n'êtes pas connecté</h2>
+                <p>Cette application démontre l'intégration de Keycloak avec Symfony.</p>
+                <p style="margin-top: 15px;">
+                    <a href="{{ path('app_login') }}" class="btn">Se connecter avec Keycloak</a>
+                </p>
+            </div>
+
+            <h2>🔐 Fonctionnalités</h2>
+            <ul style="margin: 15px 0; padding-left: 20px; line-height: 1.8;">
+                <li>Authentification via Keycloak (OAuth2/OIDC)</li>
+                <li>Single Sign-On (SSO)</li>
+                <li>Gestion des rôles et permissions</li>
+                <li>Récupération des attributs utilisateur</li>
+                <li>Sessions sécurisées</li>
+            </ul>
+        {% endif %}
+
+        <h2>📚 Architecture</h2>
+        <ul style="margin: 15px 0; padding-left: 20px; line-height: 1.8;">
+            <li><strong>Keycloak</strong> : Serveur d'authentification (port 8080)</li>
+            <li><strong>Symfony</strong> : Application web (port 8000)</li>
+            <li><strong>PostgreSQL</strong> : Base de données Keycloak (port 5432)</li>
+        </ul>
+    </div>
+{% endblock %}

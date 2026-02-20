@@ -1,0 +1,13 @@
+controllers:
+    resource:
+        path: ../src/Controller/
+        namespace: App\Controller
+    type: attribute
+
+connect_keycloak_start:
+    path: /connect/keycloak
+    controller: App\Controller\KeycloakController::connect
+
+connect_keycloak_check:
+    path: /connect/keycloak/check
+    controller: App\Controller\KeycloakController::connectCheck

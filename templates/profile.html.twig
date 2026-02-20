@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Profil - Symfony Keycloak Demo{% endblock %}
+
+{% block body %}
+    <div class="card">
+        <h1>👤 Mon Profil</h1>
+        
+        <div class="user-info">
+            <h2>Informations utilisateur</h2>
+            <p><strong>ID Keycloak :</strong> {{ user.id }}</p>
+            <p><strong>Nom d'utilisateur :</strong> {{ user.username }}</p>
+            <p><strong>Email :</strong> {{ user.email }}</p>
+            <p><strong>Rôles :</strong> {{ user.roles|join(', ') }}</p>
+        </div>
+
+        <h2>📋 Attributs Keycloak complets</h2>
+        <pre>{{ user.attributes|json_encode(constant('JSON_PRETTY_PRINT')) }}</pre>
+
+        <div style="margin-top: 30px;">
+            <h2>🔒 Sécurité</h2>
+            <p>Cette page est protégée et nécessite le rôle <code>ROLE_USER</code>.</p>
+            <p>Vous êtes authentifié via Keycloak avec un token JWT.</p>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <a href="{{ path('app_home') }}" style="color: #667eea; text-decoration: none;">← Retour à l'accueil</a>
+        </div>
+    </div>
+{% endblock %}

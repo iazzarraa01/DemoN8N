@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration - Symfony Keycloak Demo{% endblock %}
+
+{% block body %}
+    <div class="card">
+        <h1>⚙️ Panel d'administration</h1>
+        
+        <div style="background: #d4edda; border-left: 4px solid #28a745; padding: 20px; border-radius: 4px; margin: 20px 0;">
+            <h2 style="color: #155724;">✅ Accès Admin autorisé</h2>
+            <p>Vous avez le rôle <code>ROLE_ADMIN</code> et pouvez accéder à cette page.</p>
+        </div>
+
+        <div class="user-info">
+            <h2>Informations administrateur</h2>
+            <p><strong>Utilisateur :</strong> {{ user.username }}</p>
+            <p><strong>Email :</strong> {{ user.email }}</p>
+            <p><strong>Tous les rôles :</strong> {{ user.roles|join(', ') }}</p>
+        </div>
+
+        <h2>🛠️ Fonctionnalités Admin</h2>
+        <div class="info-box">
+            <p>Cette page démontre la protection par rôles avec Keycloak :</p>
+            <ul style="margin-top: 10px; padding-left: 20px; line-height: 1.8;">
+                <li>Seuls les utilisateurs avec <code>ROLE_ADMIN</code> peuvent accéder ici</li>
+                <li>Les rôles sont récupérés depuis le token Keycloak</li>
+                <li>Configuration dans <code>security.yaml</code></li>
+                <li>Utilisation de l'attribut <code>#[IsGranted('ROLE_ADMIN')]</code></li>
+            </ul>
+        </div>
+
+        <h2>🔐 Configuration Keycloak</h2>
+        <div class="info-box">
+            <p><strong>Pour donner le rôle admin à un utilisateur :</strong></p>
+            <ol style="margin-top: 10px; padding-left: 20px; line-height: 1.8;">
+                <li>Accédez à Keycloak : <a href="http://localhost:8080" target="_blank">http://localhost:8080</a></li>
+                <li>Allez dans votre realm → Users</li>
+                <li>Sélectionnez l'utilisateur</li>
+                <li>Onglet "Role mapping" → Assign role</li>
+                <li>Ajoutez le rôle "admin"</li>
+            </ol>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <a href="{{ path('app_home') }}" style="color: #667eea; text-decoration: none;">← Retour à l'accueil</a>
+        </div>
+    </div>
+{% endblock %}
